@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Halaman Manajemen User NiceDash untuk mengelola data pengguna, peran, dan status akun menggunakan DataTables." />
+  <meta name="keywords" content="NiceDash, manajemen user, data pengguna, datatables, admin panel, bootstrap 5" />
+  <meta name="author" content="NiceDash" />
+  <title>NiceDash — Manajemen User</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- DataTables Bootstrap 5 CDN -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap5.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ======================== TOPBAR ======================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand-link" aria-label="NiceDash Home">
+        <img src="logo.png" alt="Logo Aplikasi" class="brand-logo" />
+        <span class="brand-name">NiceDash</span>
+      </a>
+
+      <!-- Sidebar Toggle Button -->
+      <button type="button" class="btn-icon sidebar-toggle-btn" id="sidebarToggleBtn" title="Buka / Tutup Sidebar"
+        aria-label="Toggle Sidebar" aria-expanded="true">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Notifications -->
+      <div class="dropdown">
+        <button type="button" class="btn-icon position-relative" data-bs-toggle="dropdown" aria-expanded="false"
+          title="Notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-badge" id="notifCountBadge">6</span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end custom-dropdown notif-dropdown p-0">
+          <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+            <h6 class="mb-0 fw-semibold">Notifications</h6>
+            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 text-success" id="markAllReadBtn">
+              Mark all read
+            </button>
+          </div>
+          <div class="notif-list">
+            <a href="#" class="dropdown-item py-2 px-3 border-bottom">
+              <div class="fw-medium small">New analytics report ready</div>
+              <div class="text-muted" style="font-size: 11px;">2 minutes ago</div>
+            </a>
+            <a href="#" class="dropdown-item py-2 px-3 border-bottom">
+              <div class="fw-medium small">Monthly revenue target reached</div>
+              <div class="text-muted" style="font-size: 11px;">1 hour ago</div>
+            </a>
+            <a href="#" class="dropdown-item py-2 px-3">
+              <div class="fw-medium small">3 new team members joined</div>
+              <div class="text-muted" style="font-size: 11px;">Yesterday</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile Dropdown -->
+      <div class="dropdown">
+        <button type="button" class="btn-avatar" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="User Profile Menu">
+          <div class="avatar-circle" title="Cameron">
+            <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+              <defs>
+                <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e6f5c" />
+                  <stop offset="100%" stop-color="#0f3d32" />
+                </linearGradient>
+              </defs>
+              <circle cx="20" cy="20" r="20" fill="url(#avatarBg)" />
+              <circle cx="20" cy="15" r="6.5" fill="#f3c6a5" />
+              <path d="M13 13.5 C13 8.5, 27 8.5, 27 13.5 C25 11.5, 15 11.5, 13 13.5 Z" fill="#1b1f24" />
+              <path d="M16 14.5 h8 v2.2 a1.5 1.5 0 0 1 -1.5 1.5 h-5 a1.5 1.5 0 0 1 -1.5 -1.5 z" fill="#e63946"
+                opacity="0.85" />
+              <path d="M8.5 36 C10.5 27.5, 29.5 27.5, 31.5 36 Z" fill="#182026" />
+            </svg>
+          </div>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end custom-dropdown">
+          <li class="px-3 py-2 border-bottom">
+            <div class="fw-semibold small">Cameron Williamson</div>
+            <div class="text-muted" style="font-size: 12px;">cameron@nicedash.io</div>
+          </li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user fa-fw me-2"></i>My Profile</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-sliders fa-fw me-2"></i>Preferences</a></li>
+          <li>
+            <hr class="dropdown-divider" />
+          </li>
+          <li><a class="dropdown-item text-danger" href="login.html"><i
+                class="fa-solid fa-right-from-bracket fa-fw me-2"></i>Sign Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== APP SHELL ======================== -->
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ======================== SIDEBAR ======================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-scroll">
+        <div class="sidebar-section">
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" class="nav-link-item" data-nav="Dashboard">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="user.html" class="nav-link-item active" data-nav="User">
+                <i class="fa-solid fa-user"></i>
+                <span>User</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================== MAIN CONTENT ======================== -->
+    <main class="main-content" id="mainContent">
+      <div class="container-fluid px-0">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Manajemen User</h1>
+          </div>
+          <a href="tambah-user.html" class="btn btn-brand">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Tambah User</span>
+          </a>
+        </div>
+
+        <!-- Users DataTable Card -->
+        <div class="dash-card">
+          <div class="table-responsive">
+            <table id="usersTable" class="table table-bordered dash-table datatable align-middle w-100"
+              data-search-placeholder="Nama, email, role...">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Bergabung</th>
+                  <th class="text-center no-sort">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">CW</span>
+                      <span class="user-name">Cameron Williamson</span>
+                    </div>
+                  </td>
+                  <td>cameron@nicedash.io</td>
+                  <td><span class="role-badge role-admin">Admin</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>12 Jan 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=1" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">AS</span>
+                      <span class="user-name">Aulia Santoso</span>
+                    </div>
+                  </td>
+                  <td>aulia.santoso@nicedash.io</td>
+                  <td><span class="role-badge role-manager">Manager</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>03 Feb 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=2" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">BP</span>
+                      <span class="user-name">Budi Pratama</span>
+                    </div>
+                  </td>
+                  <td>budi.pratama@nicedash.io</td>
+                  <td><span class="role-badge role-staff">Staff</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>18 Mar 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=3" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">CL</span>
+                      <span class="user-name">Citra Lestari</span>
+                    </div>
+                  </td>
+                  <td>citra.lestari@nicedash.io</td>
+                  <td><span class="role-badge role-staff">Staff</span></td>
+                  <td><span class="trend-badge trend-down">Nonaktif</span></td>
+                  <td>27 Apr 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=4" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">DH</span>
+                      <span class="user-name">Dimas Hakim</span>
+                    </div>
+                  </td>
+                  <td>dimas.hakim@nicedash.io</td>
+                  <td><span class="role-badge role-admin">Admin</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>09 Mei 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=5" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">EP</span>
+                      <span class="user-name">Eka Putri</span>
+                    </div>
+                  </td>
+                  <td>eka.putri@nicedash.io</td>
+                  <td><span class="role-badge role-viewer">Viewer</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>21 Jun 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=6" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">FN</span>
+                      <span class="user-name">Fajar Nugroho</span>
+                    </div>
+                  </td>
+                  <td>fajar.nugroho@nicedash.io</td>
+                  <td><span class="role-badge role-manager">Manager</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>14 Jul 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=7" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">GR</span>
+                      <span class="user-name">Gita Rahmawati</span>
+                    </div>
+                  </td>
+                  <td>gita.rahmawati@nicedash.io</td>
+                  <td><span class="role-badge role-staff">Staff</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>02 Agu 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=8" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">HW</span>
+                      <span class="user-name">Hendra Wijaya</span>
+                    </div>
+                  </td>
+                  <td>hendra.wijaya@nicedash.io</td>
+                  <td><span class="role-badge role-viewer">Viewer</span></td>
+                  <td><span class="trend-badge trend-down">Nonaktif</span></td>
+                  <td>19 Sep 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=9" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">IP</span>
+                      <span class="user-name">Indah Permata</span>
+                    </div>
+                  </td>
+                  <td>indah.permata@nicedash.io</td>
+                  <td><span class="role-badge role-staff">Staff</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>05 Okt 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=10" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">JS</span>
+                      <span class="user-name">Joko Susilo</span>
+                    </div>
+                  </td>
+                  <td>joko.susilo@nicedash.io</td>
+                  <td><span class="role-badge role-manager">Manager</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>17 Nov 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=11" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>12</td>
+                  <td>
+                    <div class="user-cell">
+                      <span class="user-initials">KD</span>
+                      <span class="user-name">Kartika Dewi</span>
+                    </div>
+                  </td>
+                  <td>kartika.dewi@nicedash.io</td>
+                  <td><span class="role-badge role-viewer">Viewer</span></td>
+                  <td><span class="trend-badge trend-up">Aktif</span></td>
+                  <td>08 Des 2025</td>
+                  <td class="text-center">
+                    <div class="action-group">
+                      <a href="tambah-user.html?id=12" class="btn-action btn-action-edit" title="Ubah"
+                        aria-label="Ubah User">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <button type="button" class="btn-action btn-action-delete" title="Hapus" aria-label="Hapus User">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>&copy; 2026 <strong>NiceDash</strong>. All rights reserved.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ======================== MODAL KONFIRMASI HAPUS ======================== -->
+  <div class="modal fade custom-modal" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-danger" id="deleteUserModalLabel">Hapus User</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0 small text-secondary">
+            Apakah Anda yakin ingin menghapus user <strong class="text-dark" id="deleteUserName">-</strong>?
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger rounded-3 px-3" id="confirmDeleteUserBtn">
+            <i class="fa-solid fa-trash-can me-1"></i> Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert"
+      aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small" id="toastMessage"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery CDN (Required for DataTables) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap 5.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- DataTables + Bootstrap 5 JS CDN -->
+  <script src="https://cdn.datatables.net/2.2.1/js/dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/2.2.1/js/dataTables.bootstrap5.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/app.js"></script>
+  <script src="js/users.js"></script>
+</body>
+
+</html>

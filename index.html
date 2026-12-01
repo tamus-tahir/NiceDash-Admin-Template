@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="NiceDash Analytics Dashboard untuk memantau statistik kunjungan, pendapatan, konversi, dan performa bisnis secara real-time." />
+  <meta name="keywords" content="NiceDash, dashboard, analytics, admin panel, statistik, laporan bisnis, bootstrap 5" />
+  <meta name="author" content="NiceDash" />
+  <title>NiceDash — Analytics Dashboard</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- DataTables Bootstrap 5 CDN -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap5.min.css" />
+
+  <!-- DataTables Select2  CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css" rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/select2-bootstrap-5-theme/1.3.0/select2-bootstrap-5-theme.min.css"
+    integrity="sha512-z/90a5SWiu4MWVelb5+ny7sAayYUfMmdXKEAbpj27PfdkamNdyI3hcjxPxkOPbrXoKIm7r9V2mElt5f1OtVhqA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ======================== TOPBAR ======================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <!-- Brand using logo.png (not an icon) -->
+      <a href="index.html" class="brand-link" aria-label="NiceDash Home">
+        <img src="logo.png" alt="Logo Aplikasi" class="brand-logo" />
+        <span class="brand-name">NiceDash</span>
+      </a>
+
+      <!-- Sidebar Toggle Button -->
+      <button type="button" class="btn-icon sidebar-toggle-btn" id="sidebarToggleBtn" title="Buka / Tutup Sidebar"
+        aria-label="Toggle Sidebar" aria-expanded="true">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+
+    </div>
+
+    <div class="topbar-right">
+
+      <!-- Notifications -->
+      <div class="dropdown">
+        <button type="button" class="btn-icon position-relative" data-bs-toggle="dropdown" aria-expanded="false"
+          title="Notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notif-badge" id="notifCountBadge">6</span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end custom-dropdown notif-dropdown p-0">
+          <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+            <h6 class="mb-0 fw-semibold">Notifications</h6>
+            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 text-success" id="markAllReadBtn">
+              Mark all read
+            </button>
+          </div>
+          <div class="notif-list">
+            <a href="#" class="dropdown-item py-2 px-3 border-bottom">
+              <div class="fw-medium small">New analytics report ready</div>
+              <div class="text-muted" style="font-size: 11px;">2 minutes ago</div>
+            </a>
+            <a href="#" class="dropdown-item py-2 px-3 border-bottom">
+              <div class="fw-medium small">Monthly revenue target reached</div>
+              <div class="text-muted" style="font-size: 11px;">1 hour ago</div>
+            </a>
+            <a href="#" class="dropdown-item py-2 px-3">
+              <div class="fw-medium small">3 new team members joined</div>
+              <div class="text-muted" style="font-size: 11px;">Yesterday</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile Dropdown -->
+      <div class="dropdown">
+        <button type="button" class="btn-avatar" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="User Profile Menu">
+          <div class="avatar-circle" title="Cameron">
+            <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+              <defs>
+                <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e6f5c" />
+                  <stop offset="100%" stop-color="#0f3d32" />
+                </linearGradient>
+              </defs>
+              <circle cx="20" cy="20" r="20" fill="url(#avatarBg)" />
+              <!-- stylized portrait -->
+              <circle cx="20" cy="15" r="6.5" fill="#f3c6a5" />
+              <path d="M13 13.5 C13 8.5, 27 8.5, 27 13.5 C25 11.5, 15 11.5, 13 13.5 Z" fill="#1b1f24" />
+              <path d="M16 14.5 h8 v2.2 a1.5 1.5 0 0 1 -1.5 1.5 h-5 a1.5 1.5 0 0 1 -1.5 -1.5 z" fill="#e63946"
+                opacity="0.85" />
+              <path d="M8.5 36 C10.5 27.5, 29.5 27.5, 31.5 36 Z" fill="#182026" />
+            </svg>
+          </div>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end custom-dropdown">
+          <li class="px-3 py-2 border-bottom">
+            <div class="fw-semibold small">Cameron Williamson</div>
+            <div class="text-muted" style="font-size: 12px;">cameron@nicedash.io</div>
+          </li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user fa-fw me-2"></i>My Profile</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-sliders fa-fw me-2"></i>Preferences</a></li>
+          <!-- Quick mobile-only shortcuts for hidden topbar items -->
+          <li class="d-sm-none">
+            <hr class="dropdown-divider" />
+          </li>
+          <li class="d-sm-none">
+            <a class="dropdown-item d-flex justify-content-between align-items-center" href="#">
+              <span><i class="fa-solid fa-cart-shopping fa-fw me-2"></i>Cart</span>
+              <span class="badge rounded-pill text-bg-secondary">0</span>
+            </a>
+          </li>
+          <li class="d-sm-none">
+            <a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#settingsOffcanvas">
+              <i class="fa-solid fa-gear fa-fw me-2"></i>Settings
+            </a>
+          </li>
+          <li>
+            <hr class="dropdown-divider" />
+          </li>
+          <li>
+            <a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#signOutModal">
+              <i class="fa-solid fa-right-from-bracket fa-fw me-2"></i>Sign Out
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== APP SHELL ======================== -->
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ======================== SIDEBAR ======================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-scroll">
+
+        <div class="sidebar-section">
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" class="nav-link-item active" data-nav="Dashboard">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="user.html" class="nav-link-item" data-nav="User">
+                <i class="fa-solid fa-user"></i>
+                <span>User</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ======================== MAIN CONTENT ======================== -->
+    <main class="main-content" id="mainContent">
+
+      <div class="container-fluid px-0">
+        <!-- ROW 1: Hero Welcome Banner + Key Insights -->
+        <div class="row g-4 mb-4">
+          <!-- Welcome Banner -->
+          <div class="col-xl-8 col-lg-7">
+            <div class="hero-card h-100">
+              <div class="hero-content">
+                <h1 class="hero-title">
+                  Good Afternoon Cameron
+                  <span class="sun-badge" aria-hidden="true">☀️</span>
+                </h1>
+                <p class="hero-subtitle">
+                  Stay updated with your store's performance today. Get a quick
+                  snapshot of key statistics.
+                </p>
+                <button type="button" class="btn btn-lime" id="viewReportBtn">
+                  View Full Report
+                  <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+              </div>
+
+              <!-- Custom Vector Illustration matching reference -->
+              <div class="hero-illustration" aria-hidden="true">
+                <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Subtle Background Bar Columns -->
+                  <rect x="68" y="128" width="24" height="58" rx="6" fill="#0f4739" opacity="0.65" />
+                  <rect x="104" y="102" width="24" height="84" rx="6" fill="#0f4739" opacity="0.65" />
+                  <rect x="140" y="76" width="24" height="110" rx="6" fill="#0f4739" opacity="0.65" />
+                  <rect x="176" y="48" width="24" height="138" rx="6" fill="#0f4739" opacity="0.65" />
+
+                  <!-- Rising Orange Zigzag Growth Arrow -->
+                  <path d="M58 158 L102 114 L126 134 L178 78" stroke="#f97316" stroke-width="12" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M158 75 L183 72 L180 97" stroke="#f97316" stroke-width="11" stroke-linecap="round"
+                    stroke-linejoin="round" />
+
+                  <!-- Running Character -->
+                  <!-- Back Leg -->
+                  <path d="M98 112 L75 138 L66 156" stroke="#1e293b" stroke-width="11" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <!-- Back Shoe -->
+                  <ellipse cx="64" cy="161" rx="9" ry="4.5" transform="rotate(28 64 161)" fill="#f8fafc" />
+                  <!-- Front Leg -->
+                  <path d="M112 108 L134 118 L124 140" stroke="#1e293b" stroke-width="11" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <!-- Front Shoe -->
+                  <ellipse cx="122" cy="144" rx="9" ry="4.5" transform="rotate(-12 122 144)" fill="#f8fafc" />
+
+                  <!-- Back Arm holding orange folder/briefcase -->
+                  <path d="M96 74 L74 88" stroke="#f5efe6" stroke-width="10" stroke-linecap="round" />
+                  <rect x="52" y="79" width="22" height="27" rx="4" transform="rotate(-24 52 79)" fill="#fb923c" />
+                  <line x1="59" y1="88" x2="70" y2="83" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                    opacity="0.8" />
+
+                  <!-- Torso (Cream Shirt) -->
+                  <path d="M92 67 C97 62, 118 64, 121 75 L117 110 C108 113, 97 112, 91 107 Z" fill="#f7f1e3" />
+                  <!-- Tie -->
+                  <path d="M108 68 L112 85 L108 92 L104 85 Z" fill="#165d4b" />
+
+                  <!-- Front Arm -->
+                  <path d="M116 74 L132 88 L149 86" stroke="#f7f1e3" stroke-width="9.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <circle cx="151" cy="86" r="4.5" fill="#f3c6a5" />
+
+                  <!-- Head -->
+                  <circle cx="114" cy="49" r="12" fill="#f3c6a5" />
+                  <!-- Hair -->
+                  <path d="M102 47 C101 35, 117 31, 125 38 C128 41, 126 46, 122 47 C118 42, 108 42, 106 49 Z"
+                    fill="#2c2523" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Insights Card -->
+          <div class="col-xl-4 col-lg-5">
+            <div class="dash-card h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h2 class="card-heading mb-2">Key Insights</h2>
+                  <div class="text-muted-soft small">All-time Revenue</div>
+                </div>
+                <div class="dropdown">
+                  <button type="button" class="btn-dots" data-bs-toggle="dropdown" aria-expanded="false"
+                    aria-label="Key Insights Options">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end custom-dropdown">
+                    <li><a class="dropdown-item" href="#" data-insight-period="all">All-time Revenue</a></li>
+                    <li><a class="dropdown-item" href="#" data-insight-period="quarter">Quarterly Revenue</a></li>
+                    <li><a class="dropdown-item" href="#" data-insight-period="month">Monthly Revenue</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="my-3">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="metric-value" id="keyInsightValue">$395.7k</span>
+                  <span class="trend-badge trend-up" id="keyInsightTrend">+2.7%</span>
+                </div>
+
+                <!-- Segmented Progress Bar -->
+                <div class="segmented-bar" role="progressbar" aria-label="Regional Revenue Breakdown">
+                  <div class="seg-item seg-asia" style="width: 45%;" data-bs-toggle="tooltip"
+                    data-bs-title="Asia: 45% ($178.1k)"></div>
+                  <div class="seg-item seg-usa" style="width: 22%;" data-bs-toggle="tooltip"
+                    data-bs-title="USA: 22% ($87.0k)"></div>
+                  <div class="seg-item seg-europe" style="width: 33%;" data-bs-toggle="tooltip"
+                    data-bs-title="Europe: 33% ($130.6k)"></div>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="d-flex align-items-center gap-4 pt-1 flex-wrap">
+                <span class="legend-item">
+                  <span class="dot dot-dark-green"></span>
+                  Asia
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-amber"></span>
+                  USA
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-lime"></span>
+                  Europe
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Website Visits Bar Chart + Current Visits Donut Chart -->
+        <div class="row g-4 mb-4">
+          <!-- Website Visits -->
+          <div class="col-xl-8 col-lg-7">
+            <div class="dash-card h-100">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                  <h2 class="card-heading mb-2">Website Visits</h2>
+                  <div class="d-flex align-items-center flex-wrap gap-2">
+                    <span class="metric-value-md" id="visitsMetricValue">$395.7k</span>
+                    <span class="trend-badge trend-up" id="visitsMetricTrend">+18%</span>
+                    <span class="text-muted-soft small">than last year</span>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="legend-item">
+                      <span class="dot dot-dark-green"></span>
+                      Site A
+                    </span>
+                    <span class="legend-item">
+                      <span class="dot dot-lime"></span>
+                      Site B
+                    </span>
+                  </div>
+
+                  <select class="form-select year-select" id="visitsYearSelect" aria-label="Select Year">
+                    <option value="2026" selected>2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="chart-wrapper bar-chart-wrapper">
+                <canvas id="websiteVisitsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Visits -->
+          <div class="col-xl-4 col-lg-5">
+            <div class="dash-card h-100 d-flex flex-column justify-content-between">
+              <h2 class="card-heading mb-3">Current Visits</h2>
+
+              <!-- Donut Chart with Center Label -->
+              <div class="donut-container my-2">
+                <canvas id="currentVisitsChart"></canvas>
+                <div class="donut-center-label">
+                  <div class="donut-sub">Total</div>
+                  <div class="donut-total" id="donutTotalValue">2458</div>
+                </div>
+              </div>
+
+              <!-- Regional Stats Table -->
+              <div class="visit-breakdown mt-3">
+                <div class="visit-row">
+                  <span class="legend-item fw-medium">
+                    <span class="dot dot-dark-green"></span>
+                    America
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-semibold">1650</span>
+                    <span class="trend-badge trend-up">+4.7%</span>
+                  </div>
+                </div>
+
+                <div class="visit-row">
+                  <span class="legend-item fw-medium">
+                    <span class="dot dot-amber"></span>
+                    Asia
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-semibold">350</span>
+                    <span class="trend-badge trend-up">+2.1%</span>
+                  </div>
+                </div>
+
+                <div class="visit-row">
+                  <span class="legend-item fw-medium">
+                    <span class="dot dot-lime"></span>
+                    Europe
+                  </span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-semibold">498</span>
+                    <span class="trend-badge trend-down">-1.7%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Bottom KPI Summary Cards -->
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="dash-card kpi-card h-100">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h3 class="card-heading mb-0">Visitor</h3>
+                <div class="kpi-icon-box kpi-icon-green">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+              </div>
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="metric-value-md">48,290</span>
+                <span class="trend-badge trend-up">+12.4%</span>
+              </div>
+              <div class="text-muted-soft small mt-1">Compared to last month</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="dash-card kpi-card h-100">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h3 class="card-heading mb-0">Conversion Rate</h3>
+                <div class="kpi-icon-box kpi-icon-amber">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+              </div>
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="metric-value-md">4.86%</span>
+                <span class="trend-badge trend-up">+2.3%</span>
+              </div>
+              <div class="text-muted-soft small mt-1">Average checkout ratio</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="dash-card kpi-card h-100">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h3 class="card-heading mb-0">Ad Campaign Clicks</h3>
+                <div class="kpi-icon-box kpi-icon-teal">
+                  <i class="fa-solid fa-location-arrow"></i>
+                </div>
+              </div>
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="metric-value-md">24,715</span>
+                <span class="trend-badge trend-up">+8.9%</span>
+              </div>
+              <div class="text-muted-soft small mt-1">Active social & search ads</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>&copy; 2026 <strong>NiceDash</strong>. All rights reserved.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ======================== MODAL KONFIRMASI SIGN OUT ======================== -->
+  <div class="modal fade custom-modal" id="signOutModal" tabindex="-1" aria-labelledby="signOutModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-danger" id="signOutModalLabel">Konfirmasi Sign Out</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0 small text-secondary">
+            Apakah Anda yakin ingin keluar dari akun ini?
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+          <a href="login.html" class="btn btn-cancel">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Sign Out</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery CDN (Required for DataTables) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap 5.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- DataTables + Bootstrap 5 JS CDN -->
+  <script src="https://cdn.datatables.net/2.2.1/js/dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/2.2.1/js/dataTables.bootstrap5.min.js"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- SweetAlert2 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.26/sweetalert2.all.js"
+    integrity="sha512-MWWtEe3XrmhfAS8ilfh+R5rLXRelA50uarLtcYTpGFozeHeHlNV2wGuDQAeoXisXkz30+uzrEnHObEehVX1d2Q=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Parsley.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.min.js"
+    integrity="sha512-eyHL1atYNycXNXZMDndxrDhNAegH2BDWt1TmkXJPoGf1WLlNYt08CSjkqF5lnCRmdm3IrkHid8s2jOUY4NIZVQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Select2  CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/app.js"></script>
+
+  <script>
+    $('.form').parsley({
+      errorClass: 'is-invalid text-red',
+      successClass: 'is-valid',
+      errorsWrapper: '<span class="invalid-feedback"></span>',
+      errorTemplate: '<span></span>',
+      trigger: 'change'
+    });
+
+    $('#upload').on('change', function (event) {
+      $('#preview').attr('src', URL.createObjectURL(event.target.files[0]));
+    })
+
+    $('#upload-2').on('change', function (event) {
+      $('#preview-2').attr('src', URL.createObjectURL(event.target.files[0]));
+    })
+
+    $('.select2-default').select2({
+      theme: 'bootstrap-5',
+      width: "100%",
+    })
+
+    // let flashSuccess = "{{ session('success') ?? '' }}";
+    // if (flashSuccess) {
+    //   Swal.fire({
+    //     title: "Mantap",
+    //     text: flashSuccess,
+    //     icon: "success",
+    //     timer: 1000,
+    //     timerProgressBar: true
+    //   });
+    // }
+
+    // let flashError = "{{ session('error') ?? '' }}";
+    // if (flashError) {
+    //   Swal.fire({
+    //     title: "Waduh...",
+    //     text: flashError,
+    //     icon: "error"
+    //   });
+    // }
+  </script>
+</body>
+
+</html>
